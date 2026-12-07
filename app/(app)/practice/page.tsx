@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+  import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const CATEGORIES = ["Adult", "Pediatric", "Geriatric", "Pregnancy", "Renal impairment"];
@@ -55,6 +55,15 @@ export default function PracticePage() {
   const [total, setTotal] = useState(10); // 0 means unlimited
 
   const done = total > 0 && answered >= total;
+
+  // lets the dashboard and quick reference open practice with something preselected
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const c = p.get("category");
+    const d = p.get("drug");
+    if (c && CATEGORIES.includes(c)) setCategory(c);
+    if (d) setDrug(d);
+  }, []);
 
   async function generate() {
     setError("");
