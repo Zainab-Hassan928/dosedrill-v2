@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import Logo from "@/components/Logo";
 
 const input =
   "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-ink placeholder:text-muted/60 outline-none focus:border-mint";
@@ -72,7 +73,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center p-6">
       <div className="card w-full max-w-md p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-mint to-accent" />
+                    <Logo size={36} />
           <span className="font-display text-2xl font-bold">DoseDrill</span>
         </div>
 
